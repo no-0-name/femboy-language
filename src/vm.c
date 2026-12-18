@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
+#include <limits.h>
 
 void vm_init(VM *vm) {
     vm->chunk = NULL;
@@ -363,6 +364,10 @@ FemboyStatus femboy_vm_run(VM *vm, Chunk *chunk, FemboyError *err) {
                                      value_type_name(idxv.type));
                     goto runtime_error;
                 }
+                if (!isfinite(idxv.as.num) || idxv.as.num < INT_MIN || idxv.as.num > INT_MAX || trunc(idxv.as.num) != idxv.as.num) {
+                    femboy_error_set(err, FEMBOY_ERR_RUNTIME, cur_line, -1, "array index must be a representable integer");
+                    goto runtime_error;
+                }
                 int index = (int)idxv.as.num;
                 Value *elem = value_array_at(objv, index);
                 if (!elem) {
@@ -422,6 +427,10 @@ FemboyStatus femboy_vm_run(VM *vm, Chunk *chunk, FemboyError *err) {
                     goto runtime_error;
                 }
 
+                if (!isfinite(idxv.as.num) || idxv.as.num < INT_MIN || idxv.as.num > INT_MAX || trunc(idxv.as.num) != idxv.as.num) {
+                    femboy_error_set(err, FEMBOY_ERR_RUNTIME, cur_line, -1, "array index must be a representable integer");
+                    goto runtime_error;
+                }
                 int index = (int)idxv.as.num;
                 Value *elem = value_array_at(*cell, index);
                 if (!elem) {

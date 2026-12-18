@@ -17,8 +17,8 @@ We are committed to providing a welcoming and inclusive environment for everyone
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/femboy.git
-cd femboy
+git clone https://github.com/no-0-name/femboy-language.git
+cd femboy-language
 
 # Build with Make
 make
@@ -28,3 +28,7 @@ gcc -O2 -std=c11 -Wall -Wextra -Iinclude src/*.c -o femboy -lm
 
 # Run a test program
 ./femboy examples/hello.fmb
+
+```
+
+Run `make test` (Python 3 required) and `make sanitize` before submitting changes.

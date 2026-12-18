@@ -1,0 +1,5 @@
+roleplay fib(n) {
+    harder_if (n < 2) { cuming n; }
+    cuming fib(n - 1) + fib(n - 2);
+}
+moan(fib(10));

@@ -144,3 +144,17 @@ workflow, coding style, and how to run the test suite locally.
 ## License
 
 Femboy is released under the [MIT License](LICENSE).
+
+## Additional built-ins
+
+- `type(value)` returns the type name.
+- `toString(value)` converts a value to its textual representation.
+- `toNumber(string)` parses a finite number; invalid strings raise a runtime error. Numbers are returned unchanged.
+- `sin(number)` and `cos(number)` use radians.
+- `input()` reads one line from standard input without its line ending, or returns `empty_balls` at EOF.
+
+Array indices must be representable integers. Both `.fmb` and `.femboy` filenames remain supported; examples use `.fmb`.
+
+## Testing
+
+Run `make test` with Python 3 installed. Run `make sanitize CC=clang` for AddressSanitizer and UndefinedBehaviorSanitizer checks. See [the roadmap](ROADMAP.md) for planned features.

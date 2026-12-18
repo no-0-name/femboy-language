@@ -1,0 +1,8 @@
+insert_into a = [0];
+a[0] = a;
+insert_into i = 0;
+ride_until (i < 10000) {
+    insert_into temp = [i, i + 1];
+    i = i + 1;
+}
+moan(len(a));
