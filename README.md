@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Femboy Language logo" width="180">
+</p>
+
 [![Made with: ❤️](https://img.shields.io/badge/Made%20with-❤️-red.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Language: C11](https://img.shields.io/badge/Language-C-blue.svg)](https://en.wikipedia.org/wiki/C)
