@@ -158,3 +158,62 @@ Array indices must be representable integers. Both `.fmb` and `.femboy` filename
 ## Testing
 
 Run `make test` with Python 3 installed. Run `make sanitize CC=clang` for AddressSanitizer and UndefinedBehaviorSanitizer checks. See [the roadmap](ROADMAP.md) for planned features.
+
+## Themed standard-library names
+
+The original function names are still accepted. The themed names are aliases
+of the same operations, with the same argument counts and return values.
+New built-in names are reserved for function definitions.
+
+| Original name | Themed name |
+|---|---|
+| `import "file.fmb";` | `come_inside "file.fmb";` |
+| `input()` | `beg_for_it()` |
+| `len(x)` | `how_big(x)` |
+| `push(array, item)` | `push_deeper(array, item)`, `give_me_more(array, item)` |
+| `type(x)` | `whats_your_type(x)` |
+| `toString(x)` | `dress_as_string(x)` |
+| `toNumber(x)` | `dress_as_number(x)` |
+| `random()` | `be_naughty()` |
+| `min(a, b)` | `smol(a, b)` |
+| `max(a, b)` | `thicc(a, b)` |
+| `split(text, sep)` | `spread(text, sep)` |
+| `replace(text, from, to)` | `swap(text, from, to)` |
+| `substr(text, start, length)` | `slice(text, start, length)` |
+| `indexOf(text, search)` | `seek_inside(text, search)` |
+| `charAt(text, index)` | `touch_at(text, index)` |
+| `toUpperCase(text)` | `shout(text)` |
+| `toLowerCase(text)` | `murmur(text)` |
+| `trim(text)` | `clean_the_edges(text)` |
+| `has(map, key)` | `owns(map, key)` |
+| `keys(map)` | `show_keys(map)` |
+| `delete(map, key)` | `discard(map, key)` |
+
+### New built-ins
+
+These functions are available under both their conventional and themed names.
+
+| Original name | Themed name | Behavior |
+|---|---|---|
+| `pop(array)` | `pull_out(array)` | Removes and returns the last item; error if empty. |
+| `remove(array, index)` | `take_it_off(array, index)` | Removes and returns the item at an integer index. |
+| `clear(array)` | `clean_the_mess(array)` | Clears in place and returns the array. |
+| `reverse(array)` | `turn_over(array)` | Reverses in place and returns the array. |
+| `sort(array)` | `get_in_position(array)` | Sorts in place and returns the array; finite numbers or strings of one type only. |
+| `shuffle(array)` | `mix_up(array)` | Shuffles in place and returns the array (not cryptographically secure). |
+| `join(array, sep)` | `get_together(array, sep)` | Joins an array of strings. |
+| `repeat(text, count)` | `one_more_time(text, count)` | Repeats a string a nonnegative integer number of times. |
+| `assert(condition)` | `be_a_good_boy(condition)` | Returns true or raises a runtime error if the value is falsey. |
+| `readFile(path)` | `peek_inside(path)` | Reads a text file; embedded NUL bytes are rejected. |
+| `writeFile(path, text)` | `leave_a_mark(path, text)` | Creates or overwrites a file; returns true on success. |
+| `sleep(seconds)` | `exhausted(seconds)` | Pauses execution for 0–86400 seconds. |
+| `debug(value)` | `expose(value)` | Prints type and value to stderr, returns the original value. |
+| `exit()` | `im_done()` | Stops the VM successfully without exiting the host process. |
+
+The file functions use paths relative to the process working directory and
+the host's file permissions; only run trusted scripts. Writes overwrite files.
+String operations and string sorting are byte-based. `come_inside` uses the
+same textual inclusion as `import`; module namespaces and export declarations
+are not implemented yet.
+
+Try `./femboy examples/themed.fmb` after building.

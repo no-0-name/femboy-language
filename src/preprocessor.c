@@ -110,8 +110,11 @@ static bool try_parse_import_line(const char *line, int line_no, char **path_out
     const char *p = line;
     while (*p == ' ' || *p == '\t') p++;
 
-    if (strncmp(p, "import", 6) != 0) return false;
-    const char *after_kw = p + 6;
+    size_t keyword_len;
+    if (strncmp(p, "import", 6) == 0) keyword_len = 6;
+    else if (strncmp(p, "come_inside", 11) == 0) keyword_len = 11;
+    else return false;
+    const char *after_kw = p + keyword_len;
     if (isalnum((unsigned char)*after_kw) || *after_kw == '_') return false;
 
     p = after_kw;
@@ -174,6 +177,7 @@ static FemboyStatus process_text(PreprocessState *ps, const char *path, const ch
 
     const char *line_start = src;
     int line_no = 1;
+    bool in_comment = false, in_string = false;
 
     while (*line_start) {
         const char *line_end = strchr(line_start, '\n');
@@ -182,7 +186,8 @@ static FemboyStatus process_text(PreprocessState *ps, const char *path, const ch
         char *import_path = NULL;
         int consumed_len = 0;
         bool had_error = false;
-        bool is_import = try_parse_import_line(line_start, line_no, &import_path, &consumed_len, err, &had_error);
+        bool is_import = !in_comment && !in_string &&
+            try_parse_import_line(line_start, line_no, &import_path, &consumed_len, err, &had_error);
 
         if (is_import && had_error) {
             return FEMBOY_ERR_LEX;
@@ -204,6 +209,25 @@ static FemboyStatus process_text(PreprocessState *ps, const char *path, const ch
         } else {
             sb_append(out, line_start, raw_line_len);
             sb_append(out, "\n", 1);
+        }
+
+        const char *scan = line_start + (is_import ? consumed_len : 0);
+        const char *end = line_start + raw_line_len;
+        for (; scan < end; scan++) {
+            char c = *scan;
+            char next = scan + 1 < end ? scan[1] : 0;
+            if (in_comment) {
+                if (c == '*' && next == '/') { in_comment = false; scan++; }
+            } else if (in_string) {
+                if (c == '\\' && next) scan++;
+                else if (c == '"') in_string = false;
+            } else if (c == '/' && next == '/') {
+                break;
+            } else if (c == '/' && next == '*') {
+                in_comment = true; scan++;
+            } else if (c == '"') {
+                in_string = true;
+            }
         }
 
         line_no++;
